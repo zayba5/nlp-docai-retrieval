@@ -1,0 +1,44 @@
+{
+  "reader": "deepset/roberta-base-squad2",
+  "top_k": 5,
+  "question_source": "results/visual_baseline/qwen_test_500_seed271_checkpoint.json",
+  "N": 500,
+  "python": "3.13.16",
+  "table": [
+    {
+      "method_id": "QWEN-VL-3B (image)",
+      "input": "page image",
+      "EM": 0.834,
+      "F1": 0.8766409790521088,
+      "ANLS": 0.8672246076244415,
+      "N": 500
+    },
+    {
+      "method_id": "BM25-LINE",
+      "input": "top-5 lines",
+      "EM": 0.192,
+      "F1": 0.25740979450546014,
+      "ANLS": 0.21566491119706058,
+      "N": 500,
+      "reader_seconds": 8.4
+    },
+    {
+      "method_id": "LGBM-TEXT",
+      "input": "top-5 lines",
+      "EM": 0.21,
+      "F1": 0.29004219316974733,
+      "ANLS": 0.24350589674689035,
+      "N": 500,
+      "reader_seconds": 6.8
+    },
+    {
+      "method_id": "LGBM-LAYOUT",
+      "input": "top-5 lines",
+      "EM": 0.202,
+      "F1": 0.30194190439763197,
+      "ANLS": 0.2440144697771458,
+      "N": 500,
+      "reader_seconds": 17.4
+    }
+  ]
+}
