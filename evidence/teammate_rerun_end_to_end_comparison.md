@@ -5,4 +5,4 @@ Evaluated the comparison on a google colab notebook using T4 GPU, and all models
 
 The metrics for the top 5 lines as input match the first run of the comparison.
 
-Qwen has the highest exact match accuracy at 83.4%, and both the LightGBM rerankers outputted better results across exact match accuracy, F1 score, and ANLS score as well, present in the answer_eval_rerun_output folder.
+Qwen has the highest exact match accuracy at 83.4%, and both the LightGBM rerankers outputted better results across exact match accuracy, F1 score, and ANLS score as well, present in the rerun_outputs folder.
