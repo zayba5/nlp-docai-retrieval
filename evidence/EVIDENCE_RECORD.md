@@ -525,6 +525,35 @@ Therefore, Qwen Exact Match and ANLS are not directly comparable with Evidence R
 
 The 500-question evaluation is treated as a visual-baseline subset of the internal held-out evaluation procedure. It is not reported as an official DocVQA test result.
 
+## End-to-End Answer Evaluation (added 7 Dec 2026)
+
+Additional analysis requested after the presentation, run on the protected test split after the configuration freeze. No method, model, or setting was changed.
+
+| Item | Value |
+|---|---|
+| Questions | Same 500 test questions as the Qwen run (seed 271) |
+| Retrieval systems | BM25-LINE, LGBM-TEXT, LGBM-LAYOUT (saved test rankings) |
+| Reader | `deepset/roberta-base-squad2`, same for all retrieval systems |
+| Reader input | Top-5 and top-10 ranked OCR lines |
+| Qwen | Saved answers from `qwen_test_500_seed271_checkpoint.json` (page image) |
+| Metrics | Exact match, token F1, ANLS (same normalization for all) |
+| Script | `python src/answer_eval_test.py --top-k 5` and `--top-k 10` |
+| Hardware | Google Colab |
+| Outputs | `results/answer_eval/` |
+| Commit | `ef4b7c9` |
+
+| System | Input | EM | F1 | ANLS |
+|---|---|---|---|---|
+| Qwen2.5-VL-3B | Page image | 0.834 | 0.877 | 0.867 |
+| BM25-LINE | Top-5 lines | 0.192 | 0.257 | 0.216 |
+| LGBM-TEXT | Top-5 lines | 0.210 | 0.290 | 0.244 |
+| LGBM-LAYOUT | Top-5 lines | 0.202 | 0.302 | 0.244 |
+| BM25-LINE | Top-10 lines | 0.214 | 0.296 | 0.245 |
+| LGBM-TEXT | Top-10 lines | 0.224 | 0.328 | 0.261 |
+| LGBM-LAYOUT | Top-10 lines | 0.228 | 0.321 | 0.275 |
+
+Both LightGBM rerankers give better answers than BM25 with the same reader. Text-only and layout-aware differ by about one point, in mixed directions, which is within sampling variation for 500 questions. Qwen answers from the full page image with a larger model, so it is a reference, not a controlled comparison.
+
 ## 20. Error Analysis
 
 The saved top-ranked prediction files are located at:
